@@ -7,12 +7,12 @@ const STEPS = 16;
 
 // The instruments, top to bottom. Change names or colors here!
 const TRACKS = [
-  { id: 'kick',    name: 'Kick',     color: '#ff6b2c' },
-  { id: 'snare',   name: 'Snare',    color: '#ffc93c' },
-  { id: 'clap',    name: 'Clap',     color: '#ff5c8a' },
-  { id: 'hat',     name: 'Hi-Hat',   color: '#5ce1e6' },
-  { id: 'openhat', name: 'Open Hat', color: '#7fd67a' },
-  { id: 'tom',     name: 'Tom',      color: '#b28dff' },
+  { id: 'kick',    name: 'Kick',     color: '#ff372cff' },
+  { id: 'snare',   name: 'Snare',    color: '#ffa13cff' },
+  { id: 'clap',    name: 'Clap',     color: '#faff5cff' },
+  { id: 'hat',     name: 'Hi-Hat',   color: '#14ddd6ff' },
+  { id: 'openhat', name: 'Open Hat', color: '#7ab01dff' },
+  { id: 'tom',     name: 'Tom',      color: '#a70975ff' },
 ];
 
 // pattern[trackIndex][step] = true / false
