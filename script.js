@@ -262,5 +262,16 @@ shareBtn.addEventListener('click', () => {
   setTimeout(() => shareBtn.textContent = '🔗 Share', 1500);
 });
 
-// start with a beat already loaded
-loadPreset('YigitsBeat');
+// If the link has a beat after #, load it. Otherwise load my preset.
+function loadFromLink() {
+  const parts = location.hash.slice(1).split('_');
+  if (parts.length !== TRACKS.length + 1) return false;   // wrong shape
+  if (parts.slice(1).some(row => row.length !== STEPS)) return false;
+
+  setBpm(parseInt(parts[0], 10) || 100);
+  pattern = TRACKS.map((_, t) => [...parts[t + 1]].map(c => c === 'x'));
+  renderPads();
+  return true;
+}
+
+if (!loadFromLink()) loadPreset('YigitsBeat');
