@@ -17,6 +17,8 @@ const TRACKS = [
 
 // pattern[trackIndex][step] = true / false
 let pattern = TRACKS.map(() => Array(STEPS).fill(false));
+// muted[trackIndex] = true means that instrument is silent
+let muted = TRACKS.map(() => false);
 
 // ---------- Audio setup ----------
 let audio = null;
@@ -82,6 +84,16 @@ TRACKS.forEach((track, t) => {
   name.addEventListener('click', () => { initAudio(); SOUNDS[track.id](audio.currentTime); });
   row.appendChild(name);
 
+    const muteBtn = document.createElement('button');
+  muteBtn.className = 'mute-btn';
+  muteBtn.textContent = 'M';
+  muteBtn.addEventListener('click', () => {
+    muted[t] = !muted[t];
+    muteBtn.classList.toggle('active', muted[t]);
+    row.classList.toggle('muted', muted[t]);
+  });
+  row.appendChild(muteBtn);
+
   pads[t] = [];
   for (let s = 0; s < STEPS; s++) {
     const pad = document.createElement('button');
@@ -117,7 +129,7 @@ function scheduler() {
   // schedule every step that falls in the next 0.1 seconds
   while (nextStepTime < audio.currentTime + 0.1) {
     TRACKS.forEach((track, t) => {
-      if (pattern[t][currentStep]) SOUNDS[track.id](nextStepTime);
+      if (pattern[t][currentStep] && !muted[t]) SOUNDS[track.id](nextStepTime);
     });
     stepQueue.push({ step: currentStep, time: nextStepTime });
     nextStepTime += 60 / bpm / 4;          // one step = a 16th note
