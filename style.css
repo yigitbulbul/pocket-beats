@@ -3,9 +3,9 @@
    Change these colors to restyle the whole site!
    ============================================ */
 :root {
-  --bg: #f4ead5;          /* page background (cream) */
-  --body: #2b2b2b;        /* the machine's body */
-  --panel: #3a3a3a;
+  --bg: #a4e783;          /* page background (cream) */
+  --body: #a93737;        /* the machine's body */
+  --panel: #42287a;
   --pad: #4a4a4a;         /* an empty pad */
   --screen: #c8e6a0;      /* the little green LCD */
   --screen-text: #22331a;
