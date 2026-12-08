@@ -211,6 +211,15 @@ const PRESETS = {
     openhat: '................',
     tom:     '.............xxx',
   },
+  YigitsBeat: {
+  bpm: 110,
+  kick:    'x...x...x...x...',
+  snare:   '....x.......x...',
+  clap:    '................',
+  hat:     'x.x.x.x.x.x.x.x.',
+  openhat: '................',
+  tom:     '................',
+},
 };
 
 function loadPreset(name) {
@@ -240,4 +249,4 @@ document.getElementById('random').addEventListener('click', () => {
 });
 
 // start with a beat already loaded
-loadPreset('boombap');
+loadPreset('YigitsBeat');
