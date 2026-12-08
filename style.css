@@ -1,0 +1,150 @@
+/* ============================================
+   Pocket Beats — styles
+   Change these colors to restyle the whole site!
+   ============================================ */
+:root {
+  --bg: #f4ead5;          /* page background (cream) */
+  --body: #2b2b2b;        /* the machine's body */
+  --panel: #3a3a3a;
+  --pad: #4a4a4a;         /* an empty pad */
+  --screen: #c8e6a0;      /* the little green LCD */
+  --screen-text: #22331a;
+  --accent: #ff6b2c;      /* orange play button */
+  --text: #2b2b2b;
+  --muted: #6b6255;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Rubik', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 0 16px;
+}
+
+/* ---------- Header ---------- */
+.top { text-align: center; padding: 56px 0 32px; }
+h1 { font-size: clamp(2.8rem, 8vw, 5rem); font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
+h1 span { color: var(--accent); }
+.top p { color: var(--muted); margin-top: 12px; font-size: 1.1rem; }
+
+/* ---------- Machine ---------- */
+.machine {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: var(--body);
+  border-radius: 28px;
+  padding: 24px;
+  box-shadow: 0 30px 60px rgba(60, 40, 10, 0.25), inset 0 2px 0 rgba(255,255,255,0.08);
+}
+
+.panel {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 20px;
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.play-btn {
+  width: 72px; height: 72px; flex-shrink: 0;
+  border-radius: 50%; border: none;
+  background: var(--accent); color: white;
+  font-size: 1.8rem; cursor: pointer;
+  box-shadow: 0 5px 0 #b8481a;
+  transition: transform .08s, box-shadow .08s;
+}
+.play-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #b8481a; }
+.play-btn.playing { background: #e8e1d0; color: var(--body); box-shadow: 0 5px 0 #a59c88; }
+
+.screen {
+  background: var(--screen);
+  color: var(--screen-text);
+  border-radius: 10px;
+  padding: 10px 14px;
+  min-width: 190px;
+  font-family: 'JetBrains Mono', monospace;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.25);
+}
+.screen-label { font-size: .7rem; letter-spacing: .15em; opacity: .7; }
+.presets .screen-label { color: #bdb6a6; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; }
+.screen-value { font-size: 1.5rem; }
+.screen input { width: 100%; accent-color: var(--screen-text); }
+
+.preset-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: none; border-radius: 999px;
+  padding: 8px 14px;
+  background: #e8e1d0; color: var(--body);
+  font: inherit; font-weight: 500; font-size: .9rem;
+  cursor: pointer;
+  transition: background .15s;
+}
+.chip:hover { background: white; }
+.chip.ghost { background: transparent; color: #e8e1d0; border: 1px solid #666; }
+.chip.ghost:hover { border-color: #aaa; }
+
+/* ---------- Sequencer grid ---------- */
+.grid-wrap { overflow-x: auto; padding-bottom: 6px; }
+.grid { display: flex; flex-direction: column; gap: 8px; min-width: 640px; }
+
+.row { display: grid; grid-template-columns: 90px repeat(16, 1fr); gap: 5px; align-items: center; }
+
+.row-name {
+  background: none; border: none;
+  color: #e8e1d0; text-align: left;
+  font: inherit; font-weight: 500; font-size: .9rem;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+}
+.row-name::before {
+  content: ''; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--row-color);
+}
+.row-name:hover { color: white; }
+
+.pad {
+  aspect-ratio: 1;
+  border: none; border-radius: 6px;
+  background: var(--pad);
+  cursor: pointer;
+  transition: background .1s, transform .1s;
+}
+/* every 4th step is a bit lighter, so you can count the beats */
+.pad.beat-start { background: #565656; }
+.pad:hover { transform: scale(1.06); }
+.pad.on { background: var(--row-color); box-shadow: 0 0 12px var(--row-color); }
+.pad.current { outline: 2px solid #e8e1d0; outline-offset: 1px; }
+.pad.on.current { filter: brightness(1.35); }
+
+.hint { color: #bdb6a6; text-align: center; margin-top: 16px; font-size: .9rem; }
+kbd {
+  background: #e8e1d0; color: var(--body);
+  border-radius: 4px; padding: 1px 6px;
+  font-family: 'JetBrains Mono', monospace; font-size: .8rem;
+}
+
+/* ---------- How it works ---------- */
+.how { max-width: 1000px; margin: 0 auto; padding: 72px 0 40px; }
+.how h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900; margin-bottom: 24px; }
+.how-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.how-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 4px 0 rgba(60, 40, 10, 0.12);
+}
+.how-card h3 { margin-bottom: 6px; }
+.how-card p { color: var(--muted); }
+.how-note { color: var(--muted); margin-top: 20px; text-align: center; }
+
+.footer { text-align: center; color: var(--muted); padding: 32px 0 48px; font-size: .9rem; }
+
+@media (max-width: 600px) {
+  .machine { padding: 14px; border-radius: 20px; }
+  .panel { gap: 14px; }
+  .screen { flex: 1; }
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pocket Beats</title>
+  <meta name="description" content="A tiny drum machine in your browser. Click the pads, press play, make a beat.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <h1>Pocket<span>Beats</span></h1>
+    <p>A tiny drum machine in your browser. Click the pads, press play, make a beat.</p>
+  </header>
+
+  <main class="machine">
+    <!-- Top panel: transport + tempo -->
+    <div class="panel">
+      <button id="play" class="play-btn" aria-label="Play">▶</button>
+
+      <div class="screen">
+        <div class="screen-label">TEMPO</div>
+        <div class="screen-value"><span id="bpm-value">100</span> BPM</div>
+        <input type="range" id="bpm" min="60" max="180" value="100">
+      </div>
+
+      <div class="presets">
+        <div class="screen-label">PRESETS</div>
+        <div class="preset-buttons">
+          <button class="chip" data-preset="boombap">Boom Bap</button>
+          <button class="chip" data-preset="house">House</button>
+          <button class="chip" data-preset="trap">Trap</button>
+          <button class="chip" id="random">🎲 Random</button>
+          <button class="chip ghost" id="clear">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- The sequencer grid gets built by script.js -->
+    <div class="grid-wrap">
+      <div id="grid" class="grid"></div>
+    </div>
+
+    <p class="hint">Tip: press <kbd>Space</kbd> to play / stop. Click a sound's name to hear it.</p>
+  </main>
+
+  <section class="how">
+    <h2>How does it make sound?</h2>
+    <div class="how-cards">
+      <div class="how-card">
+        <h3>🥁 Kick</h3>
+        <p>A sine wave that starts high and quickly drops in pitch. That "drop" is what makes it go <em>boom</em>.</p>
+      </div>
+      <div class="how-card">
+        <h3>🎯 Snare &amp; Clap</h3>
+        <p>Random noise, filtered and cut short. The clap plays three tiny noise bursts in a row.</p>
+      </div>
+      <div class="how-card">
+        <h3>✨ Hi-hats</h3>
+        <p>Noise with only the very high frequencies left. Short = closed hat, long = open hat.</p>
+      </div>
+    </div>
+    <p class="how-note">No audio files at all. Every sound is generated live with the Web Audio API.</p>
+  </section>
+
+  <footer class="footer">
+    Made with good vibes (and a little help from AI) for the Hack Club Vibes YSWS.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
