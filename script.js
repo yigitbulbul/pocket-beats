@@ -247,6 +247,20 @@ document.getElementById('random').addEventListener('click', () => {
   pattern[0][0] = true;  // always start with a kick
   renderPads();
 });
+// ---------- Share link ----------
+// Turns the beat into text like: 140_x...x..._....x...
+function beatToText() {
+  const rows = pattern.map(row => row.map(on => on ? 'x' : '.').join(''));
+  return bpm + '_' + rows.join('_');
+}
+
+const shareBtn = document.getElementById('share');
+shareBtn.addEventListener('click', () => {
+  const link = location.origin + location.pathname + '#' + beatToText();
+  navigator.clipboard.writeText(link);
+  shareBtn.textContent = '✅ Copied!';
+  setTimeout(() => shareBtn.textContent = '🔗 Share', 1500);
+});
 
 // start with a beat already loaded
 loadPreset('YigitsBeat');
