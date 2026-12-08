@@ -9,7 +9,7 @@
   --pad: #4a4a4a;         /* an empty pad */
   --screen: #c8e6a0;      /* the little green LCD */
   --screen-text: #22331a;
-  --accent: #ff6b2c;      /* orange play button */
+  --accent: #ffffff;      /* white play button */
   --text: #2b2b2b;
   --muted: #6b6255;
   --radius: 14px;
@@ -28,7 +28,7 @@ body {
 /* ---------- Header ---------- */
 .top { text-align: center; padding: 56px 0 32px; }
 h1 { font-size: clamp(2.8rem, 8vw, 5rem); font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
-h1 span { color: var(--accent); }
+h1 span { color: var(--body); }
 .top p { color: var(--muted); margin-top: 12px; font-size: 1.1rem; }
 
 /* ---------- Machine ---------- */
@@ -52,12 +52,12 @@ h1 span { color: var(--accent); }
 .play-btn {
   width: 72px; height: 72px; flex-shrink: 0;
   border-radius: 50%; border: none;
-  background: var(--accent); color: white;
+  background: var(--accent); color: #2b2b2b;
   font-size: 1.8rem; cursor: pointer;
-  box-shadow: 0 5px 0 #b8481a;
+  box-shadow: 0 5px 0 #bdbdbd;
   transition: transform .08s, box-shadow .08s;
 }
-.play-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #b8481a; }
+.play-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #bdbdbd; }
 .play-btn.playing { background: #e8e1d0; color: var(--body); box-shadow: 0 5px 0 #a59c88; }
 
 .screen {
