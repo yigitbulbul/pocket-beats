@@ -9,4 +9,4 @@ Live: https://yigitbulbul.github.io/pocket-beats/
 - You can share your beat to your friends with a link.
 - The drum sounds (The Beat) are generated live with the Web Audio API.
 
-This project is especially special for me because drums are the most important thing for me in the music I listen to, I always find myself tapping the beat on my desk, so making my own drum machine felt right.
+This project is really special to me because drums are the most important thing for me in the music I listen to, I always find myself tapping the beat on my desk, so making my own drum machine felt right.
